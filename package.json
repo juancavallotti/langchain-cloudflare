@@ -1,0 +1,22 @@
+{
+  "name": "langchain-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference monorepo: a LangGraph checkpointer backed by Cloudflare D1 + R2, plus a sample chat Worker using OpenAI + SSE streaming.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:chat": "npm run dev --workspace @langchain-cloudflare/chat",
+    "db:migrate:chat": "npm run db:migrate --workspace @langchain-cloudflare/chat"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

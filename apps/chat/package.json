@@ -1,0 +1,29 @@
+{
+  "name": "@langchain-cloudflare/chat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sample chat Worker: OpenAI via LangGraph with SSE streaming and resumable threads persisted to D1 + R2.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "db:create": "wrangler d1 create langchain-cloudflare-chat",
+    "db:migrate": "wrangler d1 migrations apply langchain-cloudflare-chat --local",
+    "db:migrate:remote": "wrangler d1 migrations apply langchain-cloudflare-chat --remote",
+    "r2:create": "wrangler r2 bucket create langchain-cloudflare-chat-checkpoints"
+  },
+  "dependencies": {
+    "@langchain-cloudflare/checkpoint": "*",
+    "@langchain/core": "^1.1.41",
+    "@langchain/langgraph": "^1.2.9",
+    "@langchain/langgraph-checkpoint": "^1.0.1",
+    "@langchain/openai": "^1.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.3",
+    "wrangler": "^4.0.0"
+  }
+}

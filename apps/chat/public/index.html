@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Langchain Cloudflare Chat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>Chats</h1>
+        <button id="new-chat">+ New</button>
+      </div>
+      <ul id="thread-list"></ul>
+      <footer>
+        <small>D1 + R2 checkpoints</small>
+      </footer>
+    </aside>
+    <main id="chat">
+      <header id="chat-header">
+        <h2 id="thread-title">Select a chat</h2>
+        <button id="delete-chat" hidden>Delete</button>
+      </header>
+      <div id="messages"></div>
+      <form id="composer">
+        <textarea
+          id="input"
+          rows="2"
+          placeholder="Start a conversation…"
+          disabled
+        ></textarea>
+        <button type="submit" id="send" disabled>Send</button>
+      </form>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "name": "@langchain-cloudflare/checkpoint",
+  "version": "0.1.0",
+  "description": "LangGraph checkpoint saver backed by Cloudflare D1 (metadata + small blobs) with optional R2 offload for large blobs.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./migrations/*": "./migrations/*"
+  },
+  "files": [
+    "src",
+    "dist",
+    "migrations",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist tsconfig.tsbuildinfo"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3.0 <2.0.0",
+    "@langchain/langgraph-checkpoint": ">=0.1.0 <2.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@langchain/core": "^1.1.41",
+    "@langchain/langgraph-checkpoint": "^1.0.1",
+    "typescript": "^5.7.3"
+  },
+  "keywords": [
+    "langchain",
+    "langgraph",
+    "checkpoint",
+    "cloudflare",
+    "d1",
+    "r2",
+    "workers"
+  ]
+}

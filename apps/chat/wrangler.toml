@@ -1,0 +1,21 @@
+name = "langchain-cloudflare-chat"
+main = "src/index.ts"
+compatibility_date = "2025-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "langchain-cloudflare-chat"
+# Replace with the id returned by `npm run db:create`
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "CHECKPOINT_BUCKET"
+bucket_name = "langchain-cloudflare-chat-checkpoints"
+
+# OPENAI_API_KEY is provided via .dev.vars locally and `wrangler secret put` in production.
